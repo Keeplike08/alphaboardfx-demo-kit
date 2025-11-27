@@ -1,0 +1,2039 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>AlphaBoardFX by PipLab – Multi-asset trading workspace</title>
+  <meta name="description" content="Premium crypto analytics & portfolio dashboard UI theme." />
+
+  <!-- Główne style dashboardu -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Ikony kryptowalut (Guarda crypto-icons, MIT) -->
+  <link rel="stylesheet" href="assets/crypto-icons/styles.css">
+</head>
+<body>
+  <div class="app" role="application">
+
+        <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="logo">
+        <div class="logo-icon logo-icon-chart" aria-hidden="true">
+          <span class="logo-sparkline"></span>
+        </div>
+        <div class="logo-text">AlphaBoardFX</div>
+      </div>
+
+
+      <div class="nav-group">Main</div>
+      <div class="nav-link active" data-section="dashboard">Dashboard</div>
+      <div class="nav-link" data-section="market">Market</div>
+      <div class="nav-link" data-section="portfolio">Portfolio</div>
+      <div class="nav-link" data-section="trading">Trading</div>
+      <div class="nav-link" data-section="history">History</div>
+
+      <div class="nav-group">Tools</div>
+      <div class="nav-link" data-section="analytics">Analytics</div>
+      <div class="nav-link" data-section="calculator">Calculator</div>
+      <div class="nav-link" data-section="alerts">Alerts</div>
+
+      <div class="nav-group">Account</div>
+      <div class="nav-link" data-section="profile">Profile</div>
+      <div class="nav-link" data-section="settings">Settings</div>
+
+      <div style="margin-top:18px">
+        <button id="themeToggle" class="nav-link" aria-pressed="false">Toggle Light</button>
+      </div>
+
+      <div style="margin-top:10px;font-size:12px;color:#89a7bd">
+        AlphaBoardFX · Local demo
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content" id="mainContent">
+      <div class="shell">
+        <!-- TOPBAR -->
+        <div class="topbar">
+          <div>
+            <div class="page-title" id="pageTitle">Dashboard</div>
+            <div class="sub-title">Premium analytics · AlphaBoardFX</div>
+          </div>
+          <div class="topbar-actions">
+            <div class="search-pill">Search</div>
+            <button id="exportBtn" class="card export-btn">Export</button>
+          </div>
+        </div>
+
+    
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section section-visible">
+          <div class="stats">
+            <div class="card">
+              <div class="label">Total Value</div>
+              <div id="metric-total" class="value">$342,891</div>
+            </div>
+            <div class="card">
+              <div class="label">24h Change</div>
+              <div id="metric-24h" class="value positive">+3.8%</div>
+            </div>
+            <div class="card">
+              <div class="label">Total Profit</div>
+              <div id="metric-total-profit" class="value">$89,234</div>
+            </div>
+            <div class="card">
+              <div class="label">Assets</div>
+              <div id="metric-assets" class="value">27</div>
+            </div>
+          </div>
+
+          <!-- Market Performance Chart - Primary Focus -->
+          <div class="panel dashboard-chart-main">
+            <div class="panel-header">
+              <h3>Market Performance</h3>
+              <span class="panel-tag">FX · Crypto</span>
+            </div>
+            <div class="canvas-wrap canvas-wrap-main">
+              <canvas id="marketChart" aria-label="Market chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Session Overview & Recent Activity - First Fold -->
+          <div class="grid dashboard-widgets-row">
+            <!-- Session Overview -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Session Overview</h3>
+                <span class="panel-tag muted">Today's metrics</span>
+              </div>
+              <div class="session-metrics" id="session-overview-metrics">
+                <div class="session-metric-item">
+                  <span class="session-metric-label">Today P/L</span>
+                  <span id="session-today-pl" class="session-metric-value positive">+$2,340</span>
+                </div>
+                <div class="session-metric-item">
+                  <span class="session-metric-label">Realized P/L</span>
+                  <span id="session-realized-pl" class="session-metric-value positive">+$1,890</span>
+                </div>
+                <div class="session-metric-item">
+                  <span class="session-metric-label">Unrealized P/L</span>
+                  <span id="session-unrealized-pl" class="session-metric-value positive">+$450</span>
+                </div>
+                <div class="session-metric-item">
+                  <span class="session-metric-label">Win rate</span>
+                  <span id="session-win-rate" class="session-metric-value">68%</span>
+                </div>
+                <div class="session-metric-item">
+                  <span class="session-metric-label">Open positions</span>
+                  <span id="session-open-positions" class="session-metric-value">12</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Recent Activity</h3>
+                <span class="panel-tag muted">Last 6 actions</span>
+              </div>
+              <div class="market-table-wrapper">
+                <table class="market-table">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Type</th>
+                      <th>Asset</th>
+                      <th>Value</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-activity-tbody">
+                    <tr>
+                      <td>14:23</td>
+                      <td><span class="activity-type activity-buy">Bought</span></td>
+                      <td>BTC</td>
+                      <td>$5,240</td>
+                      <td><span class="status-pill status-complete">Complete</span></td>
+                    </tr>
+                    <tr>
+                      <td>13:45</td>
+                      <td><span class="activity-type activity-sell">Sold</span></td>
+                      <td>ETH</td>
+                      <td>$2,180</td>
+                      <td><span class="status-pill status-complete">Complete</span></td>
+                    </tr>
+                    <tr>
+                      <td>12:10</td>
+                      <td><span class="activity-type activity-deposit">Deposit</span></td>
+                      <td>USD</td>
+                      <td>$10,000</td>
+                      <td><span class="status-pill status-complete">Complete</span></td>
+                    </tr>
+                    <tr>
+                      <td>11:32</td>
+                      <td><span class="activity-type activity-buy">Bought</span></td>
+                      <td>SOL</td>
+                      <td>$1,250</td>
+                      <td><span class="status-pill status-pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                      <td>10:15</td>
+                      <td><span class="activity-type activity-sell">Sold</span></td>
+                      <td>BTC</td>
+                      <td>$3,890</td>
+                      <td><span class="status-pill status-complete">Complete</span></td>
+                    </tr>
+                    <tr>
+                      <td>09:48</td>
+                      <td><span class="activity-type activity-withdraw">Withdraw</span></td>
+                      <td>USD</td>
+                      <td>$5,000</td>
+                      <td><span class="status-pill status-complete">Complete</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Watchlist & Top Holdings - Secondary Position -->
+          <div class="grid dashboard-secondary-row">
+            <!-- Watchlist -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Watchlist</h3>
+                <span class="panel-tag muted">Live mock</span>
+              </div>
+              <div class="watch-list" id="market-watchlist">
+                <div class="watch-item">
+                  <div class="watch-asset">
+                    <img src="assets/icons/crypto/btc.svg" class="watch-coin-icon" alt="Bitcoin" />
+                    <div>
+                      <strong>Bitcoin</strong>
+                      <div class="ticker">BTC</div>
+                    </div>
+                  </div>
+                  <div id="btc-price" class="watch-price">$43,892</div>
+                </div>
+                <div class="watch-item">
+                  <div class="watch-asset">
+                    <img src="assets/icons/crypto/eth.svg" class="watch-coin-icon" alt="Ethereum" />
+                    <div>
+                      <strong>Ethereum</strong>
+                      <div class="ticker">ETH</div>
+                    </div>
+                  </div>
+                  <div id="eth-price" class="watch-price">$2,934</div>
+                </div>
+                <div class="watch-item">
+                  <div class="watch-asset">
+                    <img src="assets/icons/crypto/sol.svg" class="watch-coin-icon" alt="Solana" />
+                    <div>
+                      <strong>Solana</strong>
+                      <div class="ticker">SOL</div>
+                    </div>
+                  </div>
+                  <div id="sol-price" class="watch-price">$101.23</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top holdings -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Top Holdings</h3>
+                <span class="panel-tag muted">By value</span>
+              </div>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Asset</th>
+                    <th>Price</th>
+                    <th>Holdings</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody id="top-holdings-tbody">
+                  <tr>
+                    <td>Bitcoin</td>
+                    <td class="price">$43,892</td>
+                    <td>2.45</td>
+                    <td>$107,535</td>
+                  </tr>
+                  <tr>
+                    <td>Ethereum</td>
+                    <td class="price">$2,934</td>
+                    <td>18.5</td>
+                    <td>$54,279</td>
+                  </tr>
+                  <tr>
+                    <td>Solana</td>
+                    <td class="price">$101.23</td>
+                    <td>420</td>
+                    <td>$42,517</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- News & Insights -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>News &amp; Insights</h3>
+                <span class="panel-tag muted">Latest updates</span>
+              </div>
+              <div class="news-list">
+                <div class="news-item">
+                  <div class="news-header">
+                    <span class="news-tag news-tag-macro">Macro</span>
+                    <span class="news-time">2h ago</span>
+                  </div>
+                  <div class="news-title">Fed signals potential rate cuts in Q2 2024</div>
+                </div>
+                <div class="news-item">
+                  <div class="news-header">
+                    <span class="news-tag news-tag-onchain">On-chain</span>
+                    <span class="news-time">4h ago</span>
+                  </div>
+                  <div class="news-title">Bitcoin whale accumulation reaches 3-month high</div>
+                </div>
+                <div class="news-item">
+                  <div class="news-header">
+                    <span class="news-tag news-tag-exchange">Exchange</span>
+                    <span class="news-time">6h ago</span>
+                  </div>
+                  <div class="news-title">Major exchange announces new staking rewards program</div>
+                </div>
+                <div class="news-item">
+                  <div class="news-header">
+                    <span class="news-tag news-tag-macro">Macro</span>
+                    <span class="news-time">8h ago</span>
+                  </div>
+                  <div class="news-title">Institutional adoption accelerates with new ETF approvals</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Smart Insights Panel -->
+          <div class="panel panel-spaced">
+            <div class="panel-header">
+              <h3>Smart Insights</h3>
+              <span class="panel-tag muted">AI-powered analysis</span>
+            </div>
+            <div class="insights-grid" id="smart-insights-grid">
+              <div class="insights-column">
+                <div class="insights-section">
+                  <div class="insights-section-title">
+                    <span class="insights-icon insights-icon-warning">⚠</span>
+                    <span>Risk Alerts</span>
+                  </div>
+                  <ul class="insights-list">
+                    <li>
+                      <span class="insight-pill insight-pill-warning">High BTC dominance</span>
+                      <span class="insight-text">Portfolio concentration exceeds 60%</span>
+                    </li>
+                    <li>
+                      <span class="insight-pill insight-pill-warning">Altcoin exposure high</span>
+                      <span class="insight-text">Consider rebalancing for diversification</span>
+                    </li>
+                    <li>
+                      <span class="insight-pill insight-pill-info">Volatility spike</span>
+                      <span class="insight-text">Market volatility increased 15% this week</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="insights-column">
+                <div class="insights-section">
+                  <div class="insights-section-title">
+                    <span class="insights-icon insights-icon-opportunity">💡</span>
+                    <span>Opportunities</span>
+                  </div>
+                  <ul class="insights-list">
+                    <li>
+                      <span class="insight-pill insight-pill-success">Top gainer not in portfolio</span>
+                      <span class="insight-text">SOL up 12% today, consider adding</span>
+                    </li>
+                    <li>
+                      <span class="insight-pill insight-pill-success">Oversold assets</span>
+                      <span class="insight-text">ETH showing RSI below 30, potential entry</span>
+                    </li>
+                    <li>
+                      <span class="insight-pill insight-pill-info">DCA opportunity</span>
+                      <span class="insight-text">BTC near support level, good for accumulation</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MARKET -->
+        <section id="market" class="section">
+          <div class="stats">
+            <div class="card">
+              <div class="label">Market Cap</div>
+              <div id="market-cap" class="value">$1.23T</div>
+            </div>
+            <div class="card">
+              <div class="label">24h Volume</div>
+              <div id="market-volume" class="value">$89.3B</div>
+            </div>
+            <div class="card">
+              <div class="label">BTC Dominance</div>
+              <div id="market-btc-dom" class="value">51.2%</div>
+            </div>
+            <div class="card">
+              <div class="label">Active Assets</div>
+              <div id="market-active" class="value">12,345</div>
+            </div>
+          </div>
+
+          <div class="market-toolbar">
+            <div class="market-toolbar-left">
+              <span class="toolbar-label">Timeframe</span>
+              <div class="timeframe-switch" data-timeframe-group>
+                <button class="tf-pill active" data-tf="24h">24h</button>
+                <button class="tf-pill" data-tf="7d">7d</button>
+                <button class="tf-pill" data-tf="30d">30d</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="market-panel" class="grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Top Gainers</h3>
+                <span class="panel-tag">24h change</span>
+              </div>
+              <div class="market-list" id="top-gainers"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Top Losers</h3>
+                <span class="panel-tag">24h change</span>
+              </div>
+              <div class="market-list" id="top-losers"></div>
+            </div>
+          </div>
+
+          <div class="panel panel-spaced">
+            <div class="panel-header">
+              <h3>Trending</h3>
+              <span class="panel-tag muted">By volume</span>
+            </div>
+
+            <div class="market-tables-grid">
+              <div class="market-table-card">
+                <div class="market-table-head">
+                  <span>Trending Now</span>
+                </div>
+                <div class="market-list" id="trending-left"></div>
+              </div>
+
+              <div class="market-table-card">
+                <div class="market-table-head">
+                  <span>Most Visited</span>
+                </div>
+                <div class="market-list" id="trending-right"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel panel-spaced">
+            <div class="panel-header">
+              <h3>Market Overview</h3>
+              <span class="panel-tag muted">Top by segment</span>
+            </div>
+
+            <div class="market-toolbar" style="margin-bottom: 8px;">
+              <div class="market-toolbar-left">
+                <span class="toolbar-label">Segment</span>
+                <div class="timeframe-switch" data-segment-group>
+                  <button class="tf-pill active" data-segment="ALL">All</button>
+                  <button class="tf-pill" data-segment="L1">L1</button>
+                  <button class="tf-pill" data-segment="DeFi">DeFi</button>
+                  <button class="tf-pill" data-segment="Meme">Meme</button>
+                  <button class="tf-pill" data-segment="AI">AI</button>
+                </div>
+              </div>
+
+              <div class="market-toolbar-left" style="margin-left:auto;">
+                <input 
+                  type="text" 
+                  id="market-search-input" 
+                  class="market-search-input" 
+                  placeholder="Search assets or symbols…"
+                  autocomplete="off"
+                />
+                <span class="toolbar-label" style="margin-left: 16px;">Rows</span>
+                <div class="timeframe-switch" data-rows-group>
+                  <button class="tf-pill active" data-rows="25">25</button>
+                  <button class="tf-pill" data-rows="50">50</button>
+                  <button class="tf-pill" data-rows="100">100</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="market-tables-grid">
+              <div class="market-table-card">
+                <div class="market-table-head">
+                  <span>Top Market Cap</span>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="market-table-sub" id="rows-label-cap">Top 25</span>
+                    <button id="top-market-cap-export-btn" class="market-export-btn" title="Export to CSV">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="market-table-wrapper">
+                  <table class="market-table" id="table-top-cap">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Asset</th>
+                        <th>Price</th>
+                        <th>24h %</th>
+                        <th>Market Cap</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="market-table-card">
+                <div class="market-table-head">
+                  <span>Top Gainers 24h</span>
+                  <span class="market-table-sub" id="rows-label-gainers">Top 25</span>
+                </div>
+                <div class="market-table-wrapper">
+                  <table class="market-table" id="table-gainers">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Asset</th>
+                        <th>Price</th>
+                        <th>24h %</th>
+                        <th>Volume</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="market-table-card">
+                <div class="market-table-head">
+                  <span>Top Losers 24h</span>
+                  <span class="market-table-sub" id="rows-label-losers">Top 25</span>
+                </div>
+                <div class="market-table-wrapper">
+                  <table class="market-table" id="table-losers">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Asset</th>
+                        <th>Price</th>
+                        <th>24h %</th>
+                        <th>Volume</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="market-table-card">
+                <div class="market-table-head">
+                  <span>Top Volume 24h</span>
+                  <span class="market-table-sub" id="rows-label-volume">Top 25</span>
+                </div>
+                <div class="market-table-wrapper">
+                  <table class="market-table" id="table-volume">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Asset</th>
+                        <th>Price</th>
+                        <th>24h %</th>
+                        <th>Volume</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PORTFOLIO -->
+        <section id="portfolio" class="section">
+          <div class="stats">
+            <div class="card">
+              <div class="label">Portfolio Value</div>
+              <div id="pf-total-value" class="value">$0.00</div>
+            </div>
+            <div class="card">
+              <div class="label">Profit / Loss</div>
+              <div id="pf-pl" class="value positive">$0.00</div>
+              <div id="pf-pl-percent" class="sub-label">0.00%</div>
+            </div>
+            <div class="card">
+              <div class="label">Invested</div>
+              <div id="pf-invested" class="value">$0.00</div>
+            </div>
+            <div class="card">
+              <div class="label">Holdings</div>
+              <div id="pf-holdings-count" class="value">0</div>
+            </div>
+          </div>
+
+          <!-- Portfolio Header with Actions -->
+          <div class="portfolio-header">
+            <div class="portfolio-header-title">
+              <h3>Portfolio Analytics <button class="info-icon" aria-label="More info" data-tooltip="High-level breakdown of your portfolio: distribution by asset, position values and risk concentration.">i</button></h3>
+              <span class="panel-tag muted">Distribution &amp; value</span>
+            </div>
+            <div class="portfolio-actions">
+              <button id="pf-add-coin-btn" class="pf-btn pf-btn-primary">
+                <span class="pf-btn-icon">+</span>
+                <span>Add coin</span>
+              </button>
+              <button id="pf-export-csv-btn" class="pf-btn pf-btn-secondary">
+                Export CSV
+              </button>
+              <button id="pf-clear-all-btn" class="pf-btn pf-btn-warning">
+                Clear all
+              </button>
+            </div>
+          </div>
+
+          <div class="grid portfolio-row">
+            <div class="panel">
+              <div class="panel-header portfolio-panel-header-hidden">
+                <h3>Portfolio Analytics</h3>
+                <span class="panel-tag muted">Distribution &amp; value</span>
+              </div>
+
+              <div class="grid portfolio-grid">
+                <div class="panel panel-sub">
+                  <div class="panel-header panel-header-sub">
+                    <h4>Distribution</h4>
+                  </div>
+                  <div class="canvas-wrap canvas-wrap-distribution">
+                    <canvas id="pf-distribution-chart"></canvas>
+                  </div>
+                  <div class="distribution-legend" id="distribution-legend"></div>
+                </div>
+
+                <div class="panel panel-sub">
+                  <div class="panel-header panel-header-sub">
+                    <h4>Holdings Value</h4>
+                  </div>
+                  <div class="canvas-wrap">
+                    <canvas id="pf-value-chart"></canvas>
+                  </div>
+                </div>
+
+                <div class="panel panel-sub">
+                  <div class="panel-header panel-header-sub">
+                    <h4>Risk &amp; Allocation <button class="info-icon info-icon-small" aria-label="More info" data-tooltip="Check how concentrated your portfolio is and how much risk sits in your top assets.">i</button></h4>
+                  </div>
+                  <div class="panel-body metrics-stack">
+                    <div class="metric-row">
+                      <span class="metric-label">Top asset share</span>
+                      <span id="pf-top1-share" class="metric-value">–</span>
+                      <div class="metric-progress">
+                        <div id="pf-top1-progress" class="metric-progress-fill" style="width: 0%"></div>
+                      </div>
+                    </div>
+                    <div class="metric-row">
+                      <span class="metric-label">Top 3 assets</span>
+                      <span id="pf-top3-share" class="metric-value">–</span>
+                      <div class="metric-progress">
+                        <div id="pf-top3-progress" class="metric-progress-fill" style="width: 0%"></div>
+                      </div>
+                    </div>
+                    <div class="metric-row">
+                      <span class="metric-label">Diversification score</span>
+                      <span id="pf-div-score" class="metric-value metric-pill">–</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="side-column">
+              <div class="panel panel-side">
+                <div class="panel-header">
+                  <h3>Top Signals</h3>
+                  <span class="panel-tag muted">Portfolio highlights</span>
+                </div>
+                <div class="market-table-wrapper">
+                  <table class="market-table">
+                    <thead>
+                      <tr>
+                        <th>Signal</th>
+                        <th>Asset</th>
+                        <th>Value</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Largest position</td>
+                        <td id="pf-sig-largest-asset">–</td>
+                        <td id="pf-sig-largest-size">–</td>
+                      </tr>
+                      <tr>
+                        <td>Best P/L %</td>
+                        <td id="pf-sig-best-asset">–</td>
+                        <td id="pf-sig-best-pl">–</td>
+                      </tr>
+                      <tr>
+                        <td>Worst P/L %</td>
+                        <td id="pf-sig-worst-asset">–</td>
+                        <td id="pf-sig-worst-pl">–</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- NOWY PANEL POD spodem -->
+              <div class="panel panel-side" style="margin-top:10px;">
+                <div class="panel-header">
+                  <h3>Fear &amp; Greed <button class="info-icon info-icon-small" aria-label="More info" data-tooltip="Sentiment index combining several signals so you can quickly gauge if the market is in risk-on or risk-off mode.">i</button></h3>
+                  <span class="panel-tag muted">Market sentiment</span>
+                </div>
+                <div class="fg-widget">
+                  <canvas id="pf-fear-greed-chart" width="180" height="90"></canvas>
+                  <div class="fg-label">Index</div>
+                  <div class="fg-value" id="pf-fg-value">12</div>
+                  <div class="fg-status" id="pf-fg-status">Extreme fear</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="panel panel-spaced" style="margin-top:10px;">
+            <div class="panel-header">
+              <h3>Holdings</h3>
+              <span class="panel-tag muted">Current positions</span>
+            </div>
+
+            <div class="holdings-toolbar">
+              <div class="holdings-toolbar-left">
+                <label class="toolbar-label">
+                  Show
+                  <select id="pf-rows-select">
+                    <option value="10">10</option>
+                    <option value="25" selected>25</option>
+                    <option value="50">50</option>
+                  </select>
+                  entries
+                </label>
+              </div>
+              <div class="holdings-toolbar-right">
+                <label class="toolbar-label">
+                  Search:
+                  <input id="pf-search" type="text" placeholder="Filter holdings…" />
+                </label>
+              </div>
+            </div>
+
+            <div class="market-table-wrapper">
+              <table class="market-table" id="pf-holdings-table">
+                <thead>
+                  <tr>
+                    <th>Coin</th>
+                    <th>Amount</th>
+                    <th>Buy Price</th>
+                    <th>Current</th>
+                    <th>24h %</th>
+                    <th>Value</th>
+                    <th>P/L</th>
+                    <th>P/L %</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- rows from portfolio.module.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PERFORMANCE & RISK -->
+          <div class="grid portfolio-bottom" style="margin-top:20px;">
+            <!-- LEWY: P/L Timeline -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>P/L Timeline</h3>
+                <span class="panel-tag muted">Last 30 / 90 days</span>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="pf-pl-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- PRAWY: Risk Metrics -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Risk Metrics</h3>
+                <span class="panel-tag muted">Portfolio risk profile</span>
+              </div>
+              <div class="panel-body risk-metrics">
+                <div class="metric-row">
+                  <span class="metric-label">Volatility (30D)</span>
+                  <span id="pf-risk-vol" class="metric-value">–</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Max Drawdown</span>
+                  <span id="pf-risk-mdd" class="metric-value">–</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Sharpe ratio</span>
+                  <span id="pf-risk-sharpe" class="metric-value">–</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Corr. vs BTC</span>
+                  <span id="pf-risk-corr-btc" class="metric-value">–</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIMPLE ADD COIN MODAL -->
+          <div id="pf-add-modal" class="coin-modal">
+            <div class="coin-modal-backdrop"></div>
+            <div class="coin-modal-dialog">
+              <button class="coin-modal-close" id="pf-add-close" aria-label="Close">&times;</button>
+              <div class="coin-modal-header">
+                <div>
+                  <div class="coin-modal-name">Add Coin</div>
+                  <div class="coin-modal-symbol">Manual position</div>
+                </div>
+              </div>
+              <div class="coin-modal-form">
+                <label>
+                  Coin symbol
+                  <input id="pf-input-symbol" type="text" placeholder="BTC" />
+                </label>
+                <label>
+                  Amount
+                  <input id="pf-input-amount" type="number" step="0.00000001" />
+                </label>
+                <label>
+                  Buy price (USD)
+                  <input id="pf-input-buy" type="number" step="0.01" />
+                </label>
+                <label>
+                  Current price (USD)
+                  <input id="pf-input-current" type="number" step="0.01" />
+                </label>
+                <button id="pf-save-btn" class="btn-primary" style="margin-top:12px;">Save position</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRADING -->
+        <section id="trading" class="section">
+          <!-- Górne KPI -->
+          <div class="stats">
+            <div class="card">
+              <div class="label">
+                Session P/L
+                <span id="tr-mode-toggle" class="pill pill-muted">Mock</span>
+              </div>
+              <div id="tr-sess-pl" class="value positive">$0.00</div>
+              <div id="tr-sess-pl-pct" class="sub-label">0.00%</div>
+            </div>
+            <div class="card">
+              <div class="label">Win rate</div>
+              <div id="tr-win-rate" class="value">0%</div>
+            </div>
+            <div class="card">
+              <div class="label">Trades today</div>
+              <div id="tr-trades-count" class="value">0</div>
+            </div>
+            <div class="card">
+              <div class="label">Max drawdown</div>
+              <div id="tr-max-dd" class="value">0.0%</div>
+            </div>
+          </div>
+    
+          <!-- Rząd 1: Order Flow + prawa kolumna -->
+          <section class="trading-layout">
+            <div class="trading-left">
+              <div class="trading-card order-flow-card">
+                <div class="panel">
+                  <div class="panel-header">
+                    <h3>Order Flow</h3>
+                    <span class="panel-tag">Per asset</span>
+                  </div>
+      
+                  <div class="canvas-wrap">
+                    <canvas id="tradingChart"></canvas>
+                    <div class="chart-footnote">
+                      Intraday order flow · 09:00–13:00 (mock data)
+                    </div>
+                    <div class="chart-legend">
+                      <span class="dot dot-buy"></span> Buy pressure
+                      <span class="dot dot-sell"></span> Sell pressure
+                    </div>
+      
+                    <div class="orderflow-metrics">
+                      <div>
+                        <div class="of-label">Net flow</div>
+                        <div class="of-value positive">+12.3 BTC</div>
+                      </div>
+                      <div>
+                        <div class="of-label">Buy / Sell ratio</div>
+                        <div class="of-value">1.8 : 1</div>
+                      </div>
+                      <div>
+                        <div class="of-label">Max bar</div>
+                        <div class="of-value">36.0k</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="panel trading-flow-summary">
+                  <div class="panel-header">
+                    <h3>Flow Summary</h3>
+                    <span class="panel-tag muted">Order flow metrics</span>
+                  </div>
+                  <div class="market-table-wrapper small">
+                    <table class="market-table" id="tr-flow-summary">
+                      <thead>
+                        <tr>
+                          <th>Metric</th>
+                          <th>Value</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Total net flow</td>
+                          <td class="positive">+12.3 BTC</td>
+                        </tr>
+                        <tr>
+                          <td>Buy volume</td>
+                          <td>68%</td>
+                        </tr>
+                        <tr>
+                          <td>Sell volume</td>
+                          <td>32%</td>
+                        </tr>
+                        <tr>
+                          <td>Bars counted</td>
+                          <td>24</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="trading-right">
+              <div class="trading-card quick-order-card">
+                <div class="panel">
+                  <div class="panel-header">
+                    <h3>Quick Order</h3>
+                    <span class="panel-tag muted">Mock form</span>
+                  </div>
+                  <form id="tr-quick-order" class="quick-order-form">
+                    <div class="qo-row">
+                      <label>Side</label>
+                      <div class="qo-side-switch">
+                        <button type="button" data-side="BUY" class="qo-side active">Buy</button>
+                        <button type="button" data-side="SELL" class="qo-side">Sell</button>
+                      </div>
+                    </div>
+                    <div class="qo-row">
+                      <label>Pair</label>
+                      <select id="tr-pair">
+                        <option>BTC · USD</option>
+                        <option>ETH · USD</option>
+                        <option>SOL · USD</option>
+                      </select>
+                    </div>
+                    <div class="qo-row">
+                      <label>Size</label>
+                      <input id="tr-size" type="number" step="0.0001" value="0.25" />
+                      <div class="qo-size-buttons">
+                        <button type="button" data-pct="25">25%</button>
+                        <button type="button" data-pct="50">50%</button>
+                        <button type="button" data-pct="100">100%</button>
+                      </div>
+                    </div>
+                    <div class="qo-row">
+                      <label>Limit price</label>
+                      <input id="tr-price" type="number" step="0.1" value="43800" />
+                    </div>
+                    <div class="qo-row qo-row-inline">
+                      <div>
+                        <label>Take profit</label>
+                        <input id="tr-tp" type="number" step="0.1" placeholder="Optional" />
+                      </div>
+                      <div>
+                        <label>Stop loss</label>
+                        <input id="tr-sl" type="number" step="0.1" placeholder="Optional" />
+                      </div>
+                    </div>
+                    <button type="submit" id="tr-place-order-btn" class="btn-primary" style="margin-top:10px;">Place mock order</button>
+                  </form>
+                </div>
+              </div>
+              <div class="trading-card order-book-card">
+                <div class="panel" style="margin-top:10px;">
+                  <div class="panel-header">
+                    <h3>Order Book</h3>
+                    <span class="panel-tag muted">Top levels</span>
+                  </div>
+                  <div class="market-table-wrapper small">
+                    <table class="market-table" id="tr-orderbook">
+                      <thead>
+                        <tr>
+                          <th>Side</th>
+                          <th>Price</th>
+                          <th>Size</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <!-- mock rows from trading.module.js -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Compact metrics bar -->
+          <div class="trading-metrics-bar">
+            <div class="tmb-item">
+              <span class="tmb-label">Volume 24h</span>
+              <span class="tmb-value">$2.4B</span>
+            </div>
+            <div class="tmb-item">
+              <span class="tmb-label">Active orders</span>
+              <span class="tmb-value" id="tr-active-orders">12</span>
+            </div>
+            <div class="tmb-item">
+              <span class="tmb-label">Avg spread</span>
+              <span class="tmb-value">0.02%</span>
+            </div>
+            <div class="tmb-item">
+              <span class="tmb-label">Liquidity</span>
+              <span class="tmb-value positive">High</span>
+            </div>
+          </div>
+    
+          <!-- Rząd 2: Flow details + Positions / Orders / Trade Stats -->
+          <div class="grid trading-grid-second">
+    
+            <!-- Niski panel: Flow Details, wypełnia lukę pod Order Flow -->
+            <div class="panel panel-skinny">
+              <div class="panel-header">
+                <h3>Flow Details</h3>
+                <span class="panel-tag muted">Per bar (mock)</span>
+              </div>
+              <div class="market-table-wrapper small">
+                <table class="market-table" id="tr-flow-details">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Net flow</th>
+                      <th>Buy / Sell</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- rows from trading.module.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+    
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Open Positions</h3>
+                <span class="panel-tag muted">Live / mock</span>
+              </div>
+              <div class="market-table-wrapper">
+                <table class="market-table" id="table-positions">
+                  <thead>
+                    <tr>
+                      <th>Asset</th>
+                      <th>Side</th>
+                      <th>Size</th>
+                      <th>Entry</th>
+                      <th>PnL</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- rows from trading.module.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+    
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Recent Orders</h3>
+                <span class="panel-tag muted">Last 24h (mock)</span>
+              </div>
+              <div class="market-table-wrapper">
+                <table class="market-table" id="table-orders">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Asset</th>
+                      <th>Side</th>
+                      <th>Size</th>
+                      <th>Price</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- rows from trading.module.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+    
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Trade Stats</h3>
+                <span class="panel-tag muted">Session metrics</span>
+              </div>
+              <div class="panel-body metrics-stack">
+                <div class="metric-row">
+                  <span class="metric-label">Avg trade size</span>
+                  <span id="tr-avg-size" class="metric-value">0.00</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Avg R:R (mock)</span>
+                  <span id="tr-avg-rr" class="metric-value">0.0</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Best trade P/L</span>
+                  <span id="tr-best-trade" class="metric-value">0.00%</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Worst trade P/L</span>
+                  <span id="tr-worst-trade" class="metric-value">0.00%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+
+        <!-- HISTORY -->
+        <section id="history" class="section">
+          <div class="stats">
+            <div class="card">
+              <div class="label">Total Trades</div>
+              <div class="value">1,247</div>
+            </div>
+            <div class="card">
+              <div class="label">Win Rate</div>
+              <div class="value positive">68.3%</div>
+            </div>
+            <div class="card">
+              <div class="label">Avg Return</div>
+              <div class="value positive">+4.2%</div>
+            </div>
+            <div class="card">
+              <div class="label">Best Trade</div>
+              <div class="value positive">+$12,450</div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Performance Chart</h3>
+                <span class="panel-tag muted">30 / 90 / 365 days</span>
+              </div>
+              <div class="canvas-wrap history-performance-chart">
+                <canvas id="historyChart"></canvas>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Trade Summary</h3>
+                <span class="panel-tag muted">All time stats</span>
+              </div>
+              <div class="panel-body metrics-stack">
+                <div class="metric-row">
+                  <span class="metric-label">Total volume</span>
+                  <span class="metric-value">$2.4M</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Profit factor</span>
+                  <span class="metric-value positive">2.34</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Sharpe ratio</span>
+                  <span class="metric-value">1.89</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Max drawdown</span>
+                  <span class="metric-value negative">-12.4%</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Avg hold time</span>
+                  <span class="metric-value">4.2 days</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Best month</span>
+                  <span class="metric-value positive">+18.7%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel panel-spaced">
+            <div class="panel-header">
+              <h3>Trade History</h3>
+              <span class="panel-tag muted">Last 50 trades</span>
+            </div>
+            <div class="market-table-wrapper">
+              <table class="market-table" id="history-trade-history-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th style="text-align: left;">Pair</th>
+                    <th>Type</th>
+                    <th>Entry</th>
+                    <th>Exit</th>
+                    <th>Size</th>
+                    <th>P/L</th>
+                    <th>Return</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2024-01-15</td>
+                    <td class="asset-cell">
+                      <img class="asset-icon" src="assets/icons/crypto/btc.svg" alt="BTC" />
+                      <span class="asset-symbol">BTC/USD</span>
+                    </td>
+                    <td><span class="activity-type activity-buy">Long</span></td>
+                    <td>$42,340</td>
+                    <td>$43,892</td>
+                    <td>0.5 BTC</td>
+                    <td class="positive">+$776</td>
+                    <td class="positive">+3.66%</td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-14</td>
+                    <td class="asset-cell">
+                      <img class="asset-icon" src="assets/icons/crypto/eth.svg" alt="ETH" />
+                      <span class="asset-symbol">ETH/USD</span>
+                    </td>
+                    <td><span class="activity-type activity-sell">Short</span></td>
+                    <td>$2,980</td>
+                    <td>$2,934</td>
+                    <td>10 ETH</td>
+                    <td class="positive">+$460</td>
+                    <td class="positive">+1.54%</td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-13</td>
+                    <td class="asset-cell">
+                      <img class="asset-icon" src="assets/icons/crypto/sol.svg" alt="SOL" />
+                      <span class="asset-symbol">SOL/USD</span>
+                    </td>
+                    <td><span class="activity-type activity-buy">Long</span></td>
+                    <td>$98.50</td>
+                    <td>$101.23</td>
+                    <td>50 SOL</td>
+                    <td class="positive">+$136.50</td>
+                    <td class="positive">+2.77%</td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-12</td>
+                    <td class="asset-cell">
+                      <img class="asset-icon" src="assets/icons/crypto/btc.svg" alt="BTC" />
+                      <span class="asset-symbol">BTC/USD</span>
+                    </td>
+                    <td><span class="activity-type activity-sell">Short</span></td>
+                    <td>$43,200</td>
+                    <td>$42,340</td>
+                    <td>0.25 BTC</td>
+                    <td class="positive">+$215</td>
+                    <td class="positive">+1.99%</td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-11</td>
+                    <td class="asset-cell">
+                      <img class="asset-icon" src="assets/icons/crypto/eth.svg" alt="ETH" />
+                      <span class="asset-symbol">ETH/USD</span>
+                    </td>
+                    <td><span class="activity-type activity-buy">Long</span></td>
+                    <td>$2,850</td>
+                    <td>$2,780</td>
+                    <td>8 ETH</td>
+                    <td class="negative">-$560</td>
+                    <td class="negative">-2.46%</td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-10</td>
+                    <td class="asset-cell">
+                      <img class="asset-icon" src="assets/icons/crypto/sol.svg" alt="SOL" />
+                      <span class="asset-symbol">SOL/USD</span>
+                    </td>
+                    <td><span class="activity-type activity-sell">Short</span></td>
+                    <td>$102.00</td>
+                    <td>$98.50</td>
+                    <td>30 SOL</td>
+                    <td class="positive">+$105</td>
+                    <td class="positive">+3.43%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="section">
+          <div class="stats">
+            <div class="card">
+              <div class="label">Backtests Run</div>
+              <div class="value">24</div>
+            </div>
+            <div class="card">
+              <div class="label">Best Strategy</div>
+              <div class="value">Momentum Breakout</div>
+            </div>
+            <div class="card">
+              <div class="label">Avg Sharpe</div>
+              <div class="value positive">2.14</div>
+            </div>
+            <div class="card">
+              <div class="label">Success Rate</div>
+              <div class="value positive">71.2%</div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="panel analytics-strategy-performance">
+              <div class="panel-header">
+                <h3>Strategy Performance</h3>
+                <span class="panel-tag muted">Backtest results</span>
+              </div>
+              <div class="canvas-wrap analytics-strategy-performance__chart">
+                <canvas id="analyticsChart"></canvas>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Backtest Summary</h3>
+                <span class="panel-tag muted">Last 30 days</span>
+              </div>
+              <div class="panel-body metrics-stack">
+                <div class="metric-row">
+                  <span class="metric-label">Total return</span>
+                  <span class="metric-value positive">+34.8%</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Max drawdown</span>
+                  <span class="metric-value negative">-8.2%</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Win rate</span>
+                  <span class="metric-value">68.5%</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Profit factor</span>
+                  <span class="metric-value positive">2.67</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Avg trade duration</span>
+                  <span class="metric-value">3.4 hours</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Risk/reward ratio</span>
+                  <span class="metric-value">1:2.1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel panel-spaced">
+            <div class="panel-header">
+              <h3>Strategy Comparison</h3>
+              <span class="panel-tag muted">Top performing strategies</span>
+            </div>
+            <div class="market-table-wrapper">
+              <table class="market-table">
+                <thead>
+                  <tr>
+                    <th style="text-align: left;">Strategy</th>
+                    <th style="text-align: right;">Return</th>
+                    <th style="text-align: right;">Sharpe</th>
+                    <th style="text-align: right;">Win Rate</th>
+                    <th style="text-align: right;">Max DD</th>
+                    <th style="text-align: center;">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="text-align: left;"><strong>Momentum Breakout</strong></td>
+                    <td style="text-align: right;" class="positive">+42.3%</td>
+                    <td style="text-align: right;">2.89</td>
+                    <td style="text-align: right;">72.1%</td>
+                    <td style="text-align: right;" class="negative">-6.8%</td>
+                    <td style="text-align: center;"><span class="status-pill status-complete">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: left;"><strong>Mean Reversion</strong></td>
+                    <td style="text-align: right;" class="positive">+28.7%</td>
+                    <td style="text-align: right;">2.14</td>
+                    <td style="text-align: right;">65.3%</td>
+                    <td style="text-align: right;" class="negative">-9.2%</td>
+                    <td style="text-align: center;"><span class="status-pill status-complete">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: left;"><strong>Trend Following</strong></td>
+                    <td style="text-align: right;" class="positive">+35.1%</td>
+                    <td style="text-align: right;">2.45</td>
+                    <td style="text-align: right;">69.8%</td>
+                    <td style="text-align: right;" class="negative">-7.5%</td>
+                    <td style="text-align: center;"><span class="status-pill status-pending">Testing</span></td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: left;"><strong>Arbitrage Bot</strong></td>
+                    <td style="text-align: right;" class="positive">+19.4%</td>
+                    <td style="text-align: right;">1.87</td>
+                    <td style="text-align: right;">81.2%</td>
+                    <td style="text-align: right;" class="negative">-4.1%</td>
+                    <td style="text-align: center;"><span class="status-pill status-complete">Active</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CALCULATOR -->
+        <section id="calculator" class="section">
+          <div class="grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Position Size Calculator</h3>
+                <span class="panel-tag muted">Risk management</span>
+              </div>
+              <div class="panel-body">
+                <div class="calc-form">
+                  <div class="calc-row">
+                    <label>Account Balance</label>
+                    <input type="number" value="100000" step="1000" />
+                  </div>
+                  <div class="calc-row">
+                    <label>Risk Per Trade (%)</label>
+                    <input type="number" value="2" step="0.5" />
+                  </div>
+                  <div class="calc-row">
+                    <label>Entry Price</label>
+                    <input type="number" value="43800" step="100" />
+                  </div>
+                  <div class="calc-row">
+                    <label>Stop Loss Price</label>
+                    <input type="number" value="42000" step="100" />
+                  </div>
+                  <div class="calc-result">
+                    <div class="calc-result-label">Position Size</div>
+                    <div class="calc-result-value">0.238 BTC</div>
+                    <div class="calc-result-label">Risk Amount</div>
+                    <div class="calc-result-value">$2,000</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Profit / Loss Calculator</h3>
+                <span class="panel-tag muted">Trade analysis</span>
+              </div>
+              <div class="panel-body">
+                <div class="calc-form">
+                  <div class="calc-row">
+                    <label>Position Size</label>
+                    <input type="number" value="0.5" step="0.1" />
+                  </div>
+                  <div class="calc-row">
+                    <label>Entry Price</label>
+                    <input type="number" value="43800" step="100" />
+                  </div>
+                  <div class="calc-row">
+                    <label>Exit Price</label>
+                    <input type="number" value="45000" step="100" />
+                  </div>
+                  <div class="calc-row">
+                    <label>Fee Rate (%)</label>
+                    <input type="number" value="0.1" step="0.05" />
+                  </div>
+                  <div class="calc-result">
+                    <div class="calc-result-label">Gross P/L</div>
+                    <div class="calc-result-value positive">+$600.00</div>
+                    <div class="calc-result-label">Net P/L (after fees)</div>
+                    <div class="calc-result-value positive">+$556.20</div>
+                    <div class="calc-result-label">Return %</div>
+                    <div class="calc-result-value positive">+2.74%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel panel-spaced">
+            <div class="panel-header">
+              <h3>Quick Calculations</h3>
+              <span class="panel-tag muted">Common formulas</span>
+            </div>
+            <div class="panel-body metrics-stack">
+              <div class="metric-row">
+                <span class="metric-label">Portfolio allocation (BTC)</span>
+                <span class="metric-value">42.3%</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Portfolio allocation (ETH)</span>
+                <span class="metric-value">28.7%</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Portfolio allocation (SOL)</span>
+                <span class="metric-value">18.9%</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">DCA target price</span>
+                <span class="metric-value">$41,200</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Take profit level (1:2 R:R)</span>
+                <span class="metric-value">$45,400</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Break-even price</span>
+                <span class="metric-value">$43,887</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ALERTS -->
+        <section id="alerts" class="section">
+          <div class="stats">
+            <div class="card">
+              <div class="label">Active Alerts</div>
+              <div class="value">12</div>
+            </div>
+            <div class="card">
+              <div class="label">Triggered Today</div>
+              <div class="value">3</div>
+            </div>
+            <div class="card">
+              <div class="label">Templates</div>
+              <div class="value">8</div>
+            </div>
+            <div class="card">
+              <div class="label">Success Rate</div>
+              <div class="value positive">94.2%</div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Active Alerts</h3>
+                <span class="panel-tag muted">Monitoring</span>
+              </div>
+              <div class="market-table-wrapper">
+                <table class="market-table">
+                  <thead>
+                    <tr>
+                      <th style="text-align: left;">Asset</th>
+                      <th style="text-align: left;">Type</th>
+                      <th style="text-align: left;">Condition</th>
+                      <th style="text-align: right;">Target</th>
+                      <th style="text-align: center;">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="text-align: left;"><strong>BTC</strong></td>
+                      <td style="text-align: left;"><span class="news-tag news-tag-macro">Price</span></td>
+                      <td style="text-align: left;">Above</td>
+                      <td style="text-align: right;">$45,000</td>
+                      <td style="text-align: center;"><span class="status-pill status-pending">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: left;"><strong>ETH</strong></td>
+                      <td style="text-align: left;"><span class="news-tag news-tag-onchain">Volume</span></td>
+                      <td style="text-align: left;">Spike</td>
+                      <td style="text-align: right;">+50%</td>
+                      <td style="text-align: center;"><span class="status-pill status-pending">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: left;"><strong>SOL</strong></td>
+                      <td style="text-align: left;"><span class="news-tag news-tag-exchange">RSI</span></td>
+                      <td style="text-align: left;">Below</td>
+                      <td style="text-align: right;">30</td>
+                      <td style="text-align: center;"><span class="status-pill status-complete">Triggered</span></td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: left;"><strong>BTC</strong></td>
+                      <td style="text-align: left;"><span class="news-tag news-tag-macro">Price</span></td>
+                      <td style="text-align: left;">Below</td>
+                      <td style="text-align: right;">$40,000</td>
+                      <td style="text-align: center;"><span class="status-pill status-pending">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: left;"><strong>ETH</strong></td>
+                      <td style="text-align: left;"><span class="news-tag news-tag-onchain">Price</span></td>
+                      <td style="text-align: left;">Above</td>
+                      <td style="text-align: right;">$3,000</td>
+                      <td style="text-align: center;"><span class="status-pill status-pending">Active</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Alert Templates</h3>
+                <span class="panel-tag muted">Quick setup</span>
+              </div>
+              <div class="panel-body">
+                <div class="alert-templates">
+                  <div class="alert-template-item">
+                    <div class="alert-template-header">
+                      <strong>Price Breakout</strong>
+                      <span class="news-tag news-tag-macro">Price</span>
+                    </div>
+                    <div class="alert-template-desc">Alert when price breaks above/below key level</div>
+                    <button class="pf-btn pf-btn-secondary" style="margin-top:8px;width:100%;">Use Template</button>
+                  </div>
+                  <div class="alert-template-item">
+                    <div class="alert-template-header">
+                      <strong>Volume Surge</strong>
+                      <span class="news-tag news-tag-onchain">Volume</span>
+                    </div>
+                    <div class="alert-template-desc">Notify on unusual trading volume increase</div>
+                    <button class="pf-btn pf-btn-secondary" style="margin-top:8px;width:100%;">Use Template</button>
+                  </div>
+                  <div class="alert-template-item">
+                    <div class="alert-template-header">
+                      <strong>RSI Oversold</strong>
+                      <span class="news-tag news-tag-exchange">Technical</span>
+                    </div>
+                    <div class="alert-template-desc">Alert when RSI drops below 30 (buy signal)</div>
+                    <button class="pf-btn pf-btn-secondary" style="margin-top:8px;width:100%;">Use Template</button>
+                  </div>
+                  <div class="alert-template-item">
+                    <div class="alert-template-header">
+                      <strong>MACD Crossover</strong>
+                      <span class="news-tag news-tag-exchange">Technical</span>
+                    </div>
+                    <div class="alert-template-desc">Signal when MACD crosses above/below signal line</div>
+                    <button class="pf-btn pf-btn-secondary" style="margin-top:8px;width:100%;">Use Template</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel panel-spaced">
+            <div class="panel-header">
+              <h3>Recent Alerts</h3>
+              <span class="panel-tag muted">Last 24 hours</span>
+            </div>
+            <div class="market-table-wrapper">
+              <table class="market-table">
+                  <thead>
+                    <tr>
+                      <th style="text-align: left;">Time</th>
+                      <th style="text-align: left;">Asset</th>
+                      <th style="text-align: left;">Alert Type</th>
+                      <th style="text-align: left;">Message</th>
+                      <th style="text-align: center;">Status</th>
+                    </tr>
+                  </thead>
+                <tbody>
+                  <tr>
+                    <td style="text-align: left;">14:23</td>
+                    <td style="text-align: left;"><strong>SOL</strong></td>
+                    <td style="text-align: left;"><span class="news-tag news-tag-exchange">RSI</span></td>
+                    <td style="text-align: left;">RSI dropped below 30 - potential buy opportunity</td>
+                    <td style="text-align: center;"><span class="status-pill status-complete">Sent</span></td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: left;">12:45</td>
+                    <td style="text-align: left;"><strong>BTC</strong></td>
+                    <td style="text-align: left;"><span class="news-tag news-tag-macro">Price</span></td>
+                    <td style="text-align: left;">Price reached $43,892 target level</td>
+                    <td style="text-align: center;"><span class="status-pill status-complete">Sent</span></td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: left;">10:12</td>
+                    <td style="text-align: left;"><strong>ETH</strong></td>
+                    <td style="text-align: left;"><span class="news-tag news-tag-onchain">Volume</span></td>
+                    <td style="text-align: left;">Volume spike detected: +67% above average</td>
+                    <td style="text-align: center;"><span class="status-pill status-complete">Sent</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile" class="section">
+          <div class="grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Profile Overview</h3>
+                <span class="panel-tag muted">Account information</span>
+              </div>
+              <div class="panel-body">
+                <div class="profile-info">
+                  <div class="profile-avatar">
+                    <div class="profile-avatar-circle">JD</div>
+                  </div>
+                  <div class="profile-details">
+                    <div class="profile-name">John Doe</div>
+                    <div class="profile-email">john.doe@example.com</div>
+                    <div class="profile-member-since">Member since Jan 2023</div>
+                  </div>
+                </div>
+                <div class="panel-body metrics-stack" style="margin-top:16px;">
+                  <div class="metric-row">
+                    <span class="metric-label">Account level</span>
+                    <span class="metric-value metric-pill high">Premium</span>
+                  </div>
+                  <div class="metric-row">
+                    <span class="metric-label">Trading experience</span>
+                    <span class="metric-value">3+ years</span>
+                  </div>
+                  <div class="metric-row">
+                    <span class="metric-label">Preferred strategy</span>
+                    <span class="metric-value">Swing trading</span>
+                  </div>
+                  <div class="metric-row">
+                    <span class="metric-label">Risk tolerance</span>
+                    <span class="metric-value">Moderate</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Security</h3>
+                <span class="panel-tag muted">Account protection</span>
+              </div>
+              <div class="panel-body">
+                <div class="security-items">
+                  <div class="security-item">
+                    <div class="security-item-header">
+                      <span><strong>Two-Factor Authentication</strong></span>
+                      <span class="status-pill status-complete">Enabled</span>
+                    </div>
+                    <div class="security-item-desc">Authenticator app connected</div>
+                  </div>
+                  <div class="security-item">
+                    <div class="security-item-header">
+                      <span><strong>Email Verification</strong></span>
+                      <span class="status-pill status-complete">Verified</span>
+                    </div>
+                    <div class="security-item-desc">john.doe@example.com</div>
+                  </div>
+                  <div class="security-item">
+                    <div class="security-item-header">
+                      <span><strong>API Keys</strong></span>
+                      <span class="status-pill status-pending">2 Active</span>
+                    </div>
+                    <div class="security-item-desc">Last used 2 hours ago</div>
+                  </div>
+                  <div class="security-item">
+                    <div class="security-item-header">
+                      <span><strong>Login History</strong></span>
+                      <span class="status-pill status-complete">Secure</span>
+                    </div>
+                    <div class="security-item-desc">No suspicious activity detected</div>
+                  </div>
+                </div>
+                <button class="pf-btn pf-btn-secondary" style="margin-top:16px;width:100%;">Manage Security</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel panel-spaced">
+            <div class="panel-header">
+              <h3>Account Statistics</h3>
+              <span class="panel-tag muted">Trading activity</span>
+            </div>
+            <div class="panel-body metrics-stack">
+              <div class="metric-row">
+                <span class="metric-label">Total trades executed</span>
+                <span class="metric-value">1,247</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Days active</span>
+                <span class="metric-value">387</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Favorite asset</span>
+                <span class="metric-value">Bitcoin (BTC)</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Best performing trade</span>
+                <span class="metric-value positive">+$12,450</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Total volume traded</span>
+                <span class="metric-value">$2.4M</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Account verified</span>
+                <span class="metric-value metric-pill high">Level 2</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="section">
+          <div class="grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Preferences</h3>
+                <span class="panel-tag muted">App settings</span>
+              </div>
+              <div class="panel-body">
+                <div class="settings-list">
+                  <div class="setting-item">
+                    <div class="setting-item-content">
+                      <div class="setting-item-label">Dark Mode</div>
+                      <div class="setting-item-desc">Use dark theme interface</div>
+                    </div>
+                    <label class="setting-toggle">
+                      <input type="checkbox" checked />
+                      <span class="setting-toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-item-content">
+                      <div class="setting-item-label">Price Alerts</div>
+                      <div class="setting-item-desc">Enable push notifications for alerts</div>
+                    </div>
+                    <label class="setting-toggle">
+                      <input type="checkbox" checked />
+                      <span class="setting-toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-item-content">
+                      <div class="setting-item-label">Auto-refresh Data</div>
+                      <div class="setting-item-desc">Update prices every 30 seconds</div>
+                    </div>
+                    <label class="setting-toggle">
+                      <input type="checkbox" checked />
+                      <span class="setting-toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-item-content">
+                      <div class="setting-item-label">Sound Notifications</div>
+                      <div class="setting-item-desc">Play sound when alerts trigger</div>
+                    </div>
+                    <label class="setting-toggle">
+                      <input type="checkbox" />
+                      <span class="setting-toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-item-content">
+                      <div class="setting-item-label">Email Reports</div>
+                      <div class="setting-item-desc">Send daily portfolio summary</div>
+                    </div>
+                    <label class="setting-toggle">
+                      <input type="checkbox" />
+                      <span class="setting-toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Trading Settings</h3>
+                <span class="panel-tag muted">Risk & limits</span>
+              </div>
+              <div class="panel-body">
+                <div class="settings-list">
+                  <div class="setting-item">
+                    <div class="setting-item-content">
+                      <div class="setting-item-label">Default Risk %</div>
+                      <div class="setting-item-desc">Risk per trade (currently 2%)</div>
+                    </div>
+                    <div class="setting-value">2%</div>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-item-content">
+                      <div class="setting-item-label">Max Position Size</div>
+                      <div class="setting-item-desc">Maximum single position limit</div>
+                    </div>
+                    <div class="setting-value">$50,000</div>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-item-content">
+                      <div class="setting-item-label">Stop Loss Default</div>
+                      <div class="setting-item-desc">Auto-set stop loss on orders</div>
+                    </div>
+                    <label class="setting-toggle">
+                      <input type="checkbox" checked />
+                      <span class="setting-toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-item-content">
+                      <div class="setting-item-label">Take Profit Default</div>
+                      <div class="setting-item-desc">Auto-set take profit on orders</div>
+                    </div>
+                    <label class="setting-toggle">
+                      <input type="checkbox" />
+                      <span class="setting-toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-item-content">
+                      <div class="setting-item-label">Confirm Orders</div>
+                      <div class="setting-item-desc">Require confirmation before execution</div>
+                    </div>
+                    <label class="setting-toggle">
+                      <input type="checkbox" checked />
+                      <span class="setting-toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel panel-spaced">
+            <div class="panel-header">
+              <h3>Display & Data</h3>
+              <span class="panel-tag muted">Visual preferences</span>
+            </div>
+            <div class="panel-body">
+              <div class="grid" style="grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                <div>
+                  <label class="setting-item-label" style="margin-bottom:8px;display:block;">Price Format</label>
+                  <select class="setting-select">
+                    <option>USD ($)</option>
+                    <option>EUR (€)</option>
+                    <option>BTC</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="setting-item-label" style="margin-bottom:8px;display:block;">Time Format</label>
+                  <select class="setting-select">
+                    <option>24-hour</option>
+                    <option>12-hour (AM/PM)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="setting-item-label" style="margin-bottom:8px;display:block;">Date Format</label>
+                  <select class="setting-select">
+                    <option>MM/DD/YYYY</option>
+                    <option>DD/MM/YYYY</option>
+                    <option>YYYY-MM-DD</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="setting-item-label" style="margin-bottom:8px;display:block;">Chart Theme</label>
+                  <select class="setting-select">
+                    <option>Dark</option>
+                    <option>Light</option>
+                    <option>Auto</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top:20px;">
+                <button class="pf-btn pf-btn-primary" style="width:100%;">Save Preferences</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer-spacer"></div>
+        <div class="footer-small">AlphaBoardFX — Premium</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Coin Detail Modal -->
+  <div id="coin-modal" class="coin-modal">
+    <div class="coin-modal-backdrop"></div>
+    <div class="coin-modal-dialog">
+      <button class="coin-modal-close" aria-label="Close">&times;</button>
+      <div class="coin-modal-header">
+        <div>
+          <div class="coin-modal-name" id="coin-modal-name">Bitcoin</div>
+          <div class="coin-modal-symbol" id="coin-modal-symbol">BTC · USD</div>
+        </div>
+        <div class="coin-modal-price-wrap">
+          <div class="coin-modal-price" id="coin-modal-price">$0.00</div>
+          <div class="coin-modal-change" id="coin-modal-change">+0.0%</div>
+        </div>
+      </div>
+      <div class="coin-modal-chart-wrap">
+        <canvas id="coin-modal-chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Onboarding Tour Overlay -->
+  <div id="abfx-tour-overlay" class="tour-overlay" style="display: none;">
+    <div class="tour-highlight"></div>
+    <div class="tour-card">
+      <div class="tour-step-label">Step <span id="tour-step-number">1</span> of 3</div>
+      <h3 class="tour-title" id="tour-title">Dashboard – full account snapshot</h3>
+      <p class="tour-description" id="tour-description">See total portfolio value, today's P/L and the main performance trend in one executive view.</p>
+      <div class="tour-actions">
+        <button id="tour-skip-btn" class="tour-btn tour-btn-secondary">Skip tour</button>
+        <button id="tour-next-btn" class="tour-btn tour-btn-primary">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <!-- External libraries (UMD bundles, loaded as regular scripts before ES modules) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/chartjs-adapter-luxon.umd.min.js"></script>
+
+  <!-- Main application entry point (ES module - imports all other modules including charts.js) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

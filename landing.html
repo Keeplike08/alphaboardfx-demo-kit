@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlphaBoardFX — Multi‑asset Trading Workspace</title>
+  <style>
+    body {
+      background: linear-gradient(135deg,#0a1622 0%,#163652 100%);
+      color: #e4ecfa;
+      font-family: 'Inter', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    section {
+      border-radius: 24px;
+      padding: 40px 28px;
+      background: radial-gradient(circle at top left, #14263a 0, #0b1724 52%, #081019 100%);
+      box-shadow: 0 26px 80px rgba(3, 7, 18, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      margin-bottom: 40px;
+    }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      background: rgba(11, 20, 34, 0.98);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 16px #1d273a90;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 36px;
+      font-size: 1.09rem;
+      font-weight: 600;
+      padding: 0 32px 1px 32px;
+      height: 64px;
+      letter-spacing: 0.03em;
+    }
+    .nav-link {
+      color: #ffc857;
+      text-decoration: none;
+      padding: 8px 22px 7px;
+      border-radius: 18px;
+      transition: background 0.22s, color 0.22s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: linear-gradient(90deg,#ffc85730 60%,#fca31122 100%);
+      color: #fca311;
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px 72px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 56px 32px 40px;
+      text-align: left;
+    }
+    .hero-eyebrow {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:12px;
+      font-size:0.82rem;
+      color:#9ca3af;
+    }
+    .hero-eyebrow .pill {
+      padding:4px 10px;
+      border-radius:999px;
+      background:rgba(56,189,248,0.18);
+      color:#7dd3fc;
+      font-weight:600;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+      font-size:0.7rem;
+    }
+    .hero-eyebrow-text { opacity:0.9; }
+
+    .hero-heading {
+      font-size: 2.7rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffc857 35%, #fca311 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+    .hero-subtitle {
+      font-size: 1.17rem;
+      color: #b0c7e2;
+      font-weight: 500;
+      margin-bottom: 10px;
+      max-width: 720px;
+    }
+    .cta-btn {
+      background: linear-gradient(90deg,#ffc857 35%,#fca311 95%);
+      color: #163652;
+      font-weight: 700;
+      padding: 15px 46px;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.15rem;
+      box-shadow: 0 3px 36px #ffc8573a;
+      cursor: pointer;
+      margin-top: 22px;
+      margin-bottom: 7px;
+      transition: background 0.19s, transform 0.15s;
+    }
+    .cta-btn:hover {
+      background: #fca311;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* SCREENSHOTS */
+    .screenshots-section {
+      margin: 32px 0 24px 0;
+    }
+    .screenshots-title {
+      font-size: 1.5em;
+      color: #ffc857;
+      font-weight: bold;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 32px;
+      margin-bottom: 14px;
+    }
+    .screenshot-box {
+      background: linear-gradient(135deg, rgba(17, 27, 40, 0.82), rgba(10, 19, 33, 0.96));
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 18px 52px rgba(2, 6, 23, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, border-color 0.18s ease-out;
+      backdrop-filter: blur(18px) saturate(140%);
+    }
+    .screenshot-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 80px rgba(15, 23, 42, 0.95);
+      border-color: rgba(252, 163, 17, 0.6);
+    }
+    .screenshot-label {
+      color:#ffc857;
+      font-size:1.04em;
+      font-weight:600;
+      margin-bottom:13px;
+      letter-spacing:0.02em;
+    }
+    .screenshot-img {
+      max-width: 100%;
+      border-radius:14px;
+      box-shadow:0 10px 40px rgba(15, 23, 42, 0.95);
+      margin-bottom:8px;
+      border:1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    /* Section helpers */
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      color: #facc6b;
+      margin-bottom: 8px;
+      opacity: 0.9;
+    }
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 0 0 22px;
+      color: #f9fafb;
+    }
+    .section-title--small {
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
+
+    /* WHY / FEATURES */
+    .why-section {
+      margin-top: 40px;
+      background: radial-gradient(circle at top left, #101b2b 0, #07101c 55%, #050b12 100%);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 34px;
+      margin-bottom: 10px;
+    }
+    .feature-card {
+      background: linear-gradient(120deg,#111d2c 84%,#183858 104%);
+      border: 1.5px solid #2a4862;
+      border-radius: 16px;
+      padding: 26px 18px 18px;
+      box-shadow: 0 12px 42px #091a2850;
+      color: #f3f7ff;
+      position: relative;
+      transition: box-shadow 0.18s, transform 0.18s;
+    }
+    .feature-card--highlight {
+      box-shadow: 0 0 0 2px #facc6b90, 0 18px 60px rgba(15,23,42,0.9);
+    }
+    .feature-card:hover {
+      box-shadow: 0 0 0 4px #ffc857a6,0 12px 42px #091a2850;
+      transform: translateY(-3px);
+    }
+    .feature-title {
+      color: #fca311;
+      font-size: 1.07em;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .feature-desc {
+      color: #cce3ff;
+      font-size: 1em;
+      margin-bottom: 0;
+    }
+
+    /* AUDIENCE */
+    .audience-section {
+      padding: 30px 28px 36px;
+      background: radial-gradient(circle at top left, #101b2b 0, #07101c 55%, #050b12 100%);
+    }
+    .audience-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:28px;
+    }
+    .audience-card {
+      background:rgba(7,10,16,0.96);
+      border-radius:22px;
+      padding:19px 19px 16px;
+      border:1px solid rgba(148,163,184,0.27);
+      box-shadow:0 19px 48px rgba(15,23,42,0.79);
+    }
+    .audience-card h3 {
+      font-size:17px;
+      margin:0 0 7px;
+    }
+    .audience-list {
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      font-size:13px;
+    }
+
+    /* PRICING */
+    .pricing-section {
+      padding: 30px 28px 30px;
+      background: radial-gradient(circle at top left, #101b2b 0, #07101c 55%, #050b12 100%);
+    }
+    .pricing-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:26px;
+    }
+    .pricing-card {
+      background: #111a20f0;
+      border: 1px solid #284054;
+      border-radius: 17px;
+      padding: 24px 19px 14px;
+      box-shadow: 0 18px 48px rgba(14,20,28,0.19);
+      transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s;
+    }
+    .pricing-card--primary {
+      position: relative;
+      border-color: rgba(250, 204, 21, 0.8);
+      box-shadow: 0 24px 72px rgba(250, 204, 21, 0.24);
+    }
+    .pricing-card:hover {
+      box-shadow: 0 0 0 4px #ffc8577a, 0 18px 48px rgba(14,20,28,0.19);
+      transform: translateY(-3px);
+    }
+    .pricing-name {
+      font-weight: 700;
+      color: #facc6b;
+      margin-bottom: 4px;
+      font-size: 1.05rem;
+    }
+    .pricing-tagline {
+      font-size: 0.9rem;
+      color: #c7d2fe;
+      margin-bottom: 10px;
+    }
+    .pricing-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: #e5e7eb;
+    }
+    .pricing-badge {
+      display: inline-block;
+      background: #22c55e;
+      color: #022c22;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      font-weight:600;
+    }
+    .pricing-cta {
+      margin-top: 14px;
+      width: 100%;
+      border-radius: 999px;
+      padding: 9px 0;
+      border: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      background: linear-gradient(90deg, #facc6b 0%, #f97316 100%);
+      color: #111827;
+      box-shadow: 0 14px 40px rgba(248, 181, 0, 0.35);
+      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
+    }
+    .pricing-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 60px rgba(248, 181, 0, 0.45);
+    }
+    .metrics-section {
+  background: radial-gradient(circle at top left, #101b2b 0, #07101c 55%, #050b12 100%);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 6px;
+}
+
+.metric-card {
+  background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(8,15,26,0.98));
+  border-radius: 20px;
+  padding: 16px 16px 14px;
+  border: 1px solid rgba(148,163,184,0.35);
+  box-shadow: 0 20px 60px rgba(15,23,42,0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, border-color 0.18s ease-out;
+}
+.metric-card--wide {
+  grid-column: span 2;
+}
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 80px rgba(15,23,42,0.98);
+  border-color: rgba(250,204,21,0.65);
+}
+
+.metric-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-size:0.86rem;
+}
+.metric-title {
+  font-weight:600;
+  color:#e5e7eb;
+}
+.metric-tag {
+  font-size:0.78rem;
+  color:#9ca3af;
+  text-transform:uppercase;
+  letter-spacing:0.09em;
+}
+
+.metric-img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,0.9);
+  box-shadow: 0 14px 40px rgba(15,23,42,0.95);
+  display:block;
+}
+
+@media (max-width: 900px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  .metric-card--wide {
+    grid-column: span 1;
+  }
+}
+
+    /* INTEGRATIONS + FAQ */
+    .integrations-faq-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 28px;
+      background: radial-gradient(circle at top left, #101b2b 0, #07101c 55%, #050b12 100%);
+    }
+    .integrations-grid {
+      display: grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:24px;
+      margin-bottom:8px;
+    }
+    .integration-card {
+      background:#183858b7;
+      border: 1.5px solid #375681;
+      border-radius: 14px;
+      padding: 19px;
+      box-shadow: 0 4px 24px #18385860;
+      color: #bbe0fc;
+      font-size: 15px;
+      text-align: center;
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+    .integration-card:hover {
+      box-shadow: 0 0 0 3px #fca31190, 0 4px 24px #18385860;
+      transform: translateY(-2px);
+    }
+    .integration-name {
+      font-weight:700;
+      color:#4bff9b;
+      font-size:1em;
+      margin-bottom:4px;
+    }
+    .integration-desc {
+      color:#bad1dd;
+      font-size:0.93em;
+    }
+
+    .faq {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-q {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: #e5e7eb;
+      margin-bottom: 3px;
+    }
+    .faq-a {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    /* Trust bar + footer */
+    .trust-section{
+      margin-top:8px;
+      padding:14px 10px 4px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:10px;
+      font-size:0.85rem;
+      color:#9ca3af;
+    }
+    .trust-pill{
+      padding:4px 10px;
+      border-radius:999px;
+      background:rgba(16,185,129,0.18);
+      color:#6ee7b7;
+      font-weight:600;
+      font-size:0.78rem;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+    }
+    .trust-text{opacity:0.9;}
+
+    .site-footer {
+      margin-top: 12px;
+      padding: 18px 4px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+      color: #9ca3af;
+      opacity: 0.9;
+    }
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+    .footer-dot { opacity: 0.6; }
+    .footer-right { display:flex; align-items:center; }
+    .footer-link {
+      color: #facc6b;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .footer-link:hover { color: #f97316; }
+
+    @media(max-width:900px) {
+      section {
+        padding: 28px 18px;
+      }
+      .hero {
+        padding: 32px 18px 28px;
+      }
+      .screenshots-grid,
+      .features-grid,
+      .pricing-grid,
+      .audience-grid,
+      .integrations-grid {
+        grid-template-columns:1fr;
+      }
+      .integrations-faq-section{
+        grid-template-columns:1fr;
+      }
+      .trust-section{
+        align-items:flex-start;
+      }
+      .site-footer{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navigation bar -->
+  <nav class="sticky-nav">
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#integrations" class="nav-link">Integrations</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="pill">Made by PipLab</span>
+        <span class="hero-eyebrow-text">Dashboard studio for traders & investors</span>
+      </div>
+      <h1 class="hero-heading">AlphaBoardFX</h1>
+      <div class="hero-subtitle">
+        Multi-asset trading workspace by PipLab · Premium analytics, glass-effect UI, cinematic dashboards, and lightning fast performance.
+      </div>
+      <button class="cta-btn" onclick="window.location.href='index.alpha.html'">Open live demo workspace</button>
+    </section>
+
+    <!-- SCREENSHOTS PREVIEW -->
+    <section class="screenshots-section" id="preview">
+      <div class="screenshots-title">Live Preview</div>
+      <div class="screenshots-grid">
+        <div class="screenshot-box">
+          <div class="screenshot-label">Dashboard overview</div>
+          <img src="src/dashboard.jpg" alt="Dashboard screenshot" class="screenshot-img" />
+        </div>
+        <div class="screenshot-box">
+          <div class="screenshot-label">Portfolio & risk</div>
+          <img src="src/portofolio.jpg" alt="Portfolio screenshot" class="screenshot-img" />
+        </div>
+        <div class="screenshot-box">
+          <div class="screenshot-label">Trading workspace</div>
+          <img src="src/traiding.jpg" alt="Trading screenshot" class="screenshot-img" />
+        </div>
+        <div class="screenshot-box">
+          <div class="screenshot-label">Alerts & automation panel</div>
+          <img src="src/alerts.jpg" alt="Alerts screenshot" class="screenshot-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY ALPHABOARDFX -->
+    <section class="why-section" id="features">
+      <div class="section-eyebrow">Why traders choose AlphaBoardFX</div>
+      <h2 class="section-title">Built as a real trading desk, not a pretty admin panel</h2>
+      <div class="features-grid">
+        <div class="feature-card feature-card--highlight">
+          <div class="feature-title">Instant P/L clarity</div>
+          <div class="feature-desc">
+            See total P/L, risk and exposure in one glance. No more guessing if today is green or red before you open MetaTrader or exchanges.
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Portfolio intelligence</div>
+          <div class="feature-desc">
+            Understand where risk really sits: concentration, diversification score, segments that drive returns and those that quietly bleed.
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Automation‑ready alerts</div>
+          <div class="feature-desc">
+            Set triggers for price, sessions or custom signals. Use them as simple push alerts today, wire them into webhooks tomorrow.
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- PERFORMANCE SNAPSHOT -->
+        <section class="metrics-section">
+          <div class="section-eyebrow">Performance at a glance</div>
+          <h2 class="section-title">See your P/L, risk and sessions like a trading desk</h2>
+    
+          <div class="metrics-grid">
+            <div class="metric-card metric-card--wide">
+              <div class="metric-header">
+                <span class="metric-title">Equity curve & daily P/L</span>
+                <span class="metric-tag">Sample FX account · H1</span>
+              </div>
+              <img
+                src="src/equity-curve.png"
+                alt="Equity curve and daily profit and loss for a forex trading account"
+                class="metric-img"
+              />
+            </div>
+    
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Risk by pair</span>
+                <span class="metric-tag">Exposure heatmap</span>
+              </div>
+              <img
+                src="src/risk-heatmap.png"
+                alt="Heatmap showing risk and exposure by forex pair"
+                class="metric-img"
+              />
+            </div>
+    
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Sessions & win rate</span>
+                <span class="metric-tag">Last 30 sessions</span>
+              </div>
+              <img
+                src="src/sessions-winrate.png"
+                alt="Charts showing trading sessions performance and win rate"
+                class="metric-img"
+              />
+            </div>
+          </div>
+        </section>
+    
+    <!-- WHO IT'S FOR -->
+    <section class="audience-section">
+      <div class="section-eyebrow">Who it’s for</div>
+      <h2 class="section-title">Designed for real money on the line</h2>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <h3>Active traders</h3>
+          <ul class="audience-list">
+            <li>Session dashboard with live P/L, win rate and open positions.</li>
+            <li>Market heat with movers, volume and BTC dominance instead of random tickers.</li>
+            <li>Trade log that replaces screenshot journals and scattered notes.</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <h3>Long‑term investors</h3>
+          <ul class="audience-list">
+            <li>Aggregated view across brokers, exchanges and accounts.</li>
+            <li>Allocation and risk breakdown by asset, sector and region.</li>
+            <li>Rebalancing guidance based on concentration and drift.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING STRIP -->
+    <section class="pricing-section" id="pricing">
+      <div class="section-eyebrow">Simple early‑access pricing</div>
+      <h2 class="section-title">Start with the local demo, upgrade when you’re ready</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-name">Starter · Local</div>
+          <div class="pricing-tagline">Perfect for designers, devs and traders testing ideas.</div>
+          <ul class="pricing-list">
+            <li>Complete dashboard, portfolio and alerts UI.</li>
+            <li>Mock FX & crypto data included.</li>
+            <li>Runs directly in your browser.</li>
+          </ul>
+        </div>
+        <div class="pricing-card pricing-card--primary">
+          <div class="pricing-badge">Recommended</div>
+          <div class="pricing-name">Pro · Live</div>
+          <div class="pricing-tagline">Turn AlphaBoardFX into your daily trading cockpit.</div>
+          <ul class="pricing-list">
+            <li>Connect live FX & crypto accounts (read‑only).</li>
+            <li>Real‑time P/L, risk and exposure analytics.</li>
+            <li>Advanced alerts and automation hooks.</li>
+          </ul>
+          <button class="pricing-cta" onclick="window.location.href='index.alpha.html'">Get Pro launch notification</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-name">Lifetime · Power Users</div>
+          <div class="pricing-tagline">For builders, prop firms and agencies.</div>
+          <ul class="pricing-list">
+            <li>Self‑hosted workspace and data.</li>
+            <li>Commercial use in client projects.</li>
+            <li>Access to future UI themes and modules.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTEGRATIONS + FAQ -->
+    <section class="integrations-faq-section" id="integrations">
+      <div class="integrations-column">
+        <div class="section-eyebrow">Plug into your stack</div>
+        <h2 class="section-title section-title--small">Works with the tools you already trade on</h2>
+        <div class="integrations-grid">
+          <div class="integration-card">
+            <div class="integration-name">MetaTrader 4 / 5</div>
+            <div class="integration-desc">Import/export trades via CSV/API to keep performance stats always in sync.</div>
+          </div>
+          <div class="integration-card">
+            <div class="integration-name">Binance</div>
+            <div class="integration-desc">Spot and futures APIs for live balances and positions—monitor‑only keys recommended.</div>
+          </div>
+          <div class="integration-card">
+            <div class="integration-name">TradingView</div>
+            <div class="integration-desc">Embed charts, watchlists or alert widgets directly into your workspace.</div>
+          </div>
+          <div class="integration-card">
+            <div class="integration-name">Google Sheets</div>
+            <div class="integration-desc">Archive trades, equity curves and risk metrics to your own sheets.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-column" id="faq">
+        <div class="section-eyebrow">Questions</div>
+        <h2 class="section-title section-title--small">Before you dive in</h2>
+        <div class="faq">
+          <div class="faq-item">
+            <div class="faq-q">Do I need a live broker account to use the demo?</div>
+            <div class="faq-a">No. The local kit ships with mock FX and crypto data so you can explore every view offline.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Can I wire in my own data?</div>
+            <div class="faq-a">Yes. Replace the sample JSON/CSV files with exports from your broker or exchange to see real positions.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Is this template code or a no‑code app?</div>
+            <div class="faq-a">It’s a developer‑friendly HTML/CSS/JS workspace. A no‑code version is planned for later.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">How will pricing work at launch?</div>
+            <div class="faq-a">Early adopters get a low one‑time license. Pro and Lifetime tiers unlock live integrations and automation.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PipLab trust bar -->
+    <section class="trust-section">
+      <div class="trust-pill">PipLab Dashboard Suite</div>
+      <div class="trust-text">
+        AlphaBoardFX is part of the PipLab family of trading & analytics workspaces.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span class="footer-brand">AlphaBoardFX</span>
+        <span class="footer-dot">•</span>
+        <span class="footer-text">Multi‑asset trading workspace by PipLab</span>
+      </div>
+      <div class="footer-right">
+        <a href="https://piplab.io" target="_blank" rel="noreferrer" class="footer-link">
+          Made by PipLab
+        </a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
