@@ -170,13 +170,19 @@ Requires ES6+ and ES Module support.
 
 ## Quick Start
 
+## Quick Start
+
 1. Download and extract files
 2. Run a local static server (Python, Node.js, or PHP)
 3. Open `index.alpha.html` in your browser
 4. Explore all sections and features
 5. Read `GETTING_STARTED_DEV.md` to begin integration
 
+**Online live demo (no setup):**
+https://alphaboardfx-demo-kit.vercel.app/index.alpha.html
+
 See `README.md` for detailed setup instructions.
+
 
 ---
 
